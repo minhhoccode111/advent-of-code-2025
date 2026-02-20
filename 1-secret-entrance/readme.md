@@ -65,4 +65,4 @@ Analyze the rotations in your attached document. **What's the actual password to
 
 To begin, [get your puzzle input](/input).
 
-Answer: 1071
+Answer part 1: 1071
