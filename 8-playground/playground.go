@@ -12,54 +12,70 @@ import (
 	unionfind "playground/union-find"
 )
 
+// a point in 3D space
 type Point struct {
 	X, Y, Z int
 }
 
+// a pair of points and it's distance
 type Pair struct {
+	// indexes of the points
 	A, B   int
 	DistSq float64
 }
 
 func main() {
+	// read all points from input file
 	points, err := readInput("input")
 	if err != nil {
 		log.Fatal(err)
 	}
 
+	// create a slice of pairs
 	var pairs []Pair
+	// for each point
 	for i := range points {
+		// create a pair between it and every other point
 		for j := i + 1; j < len(points); j++ {
+			// calculate it's 3D distance
 			distSq := squaredEuclideanDistance(points[i], points[j])
+			// append to the pairs slice
 			pairs = append(pairs, Pair{A: i, B: j, DistSq: distSq})
 		}
 	}
 
+	// sort the pairs slice by distance ascending
 	sort.Slice(pairs, func(i, j int) bool {
 		return pairs[i].DistSq < pairs[j].DistSq
 	})
 
+	// create a new unionfind data structure for 1000 points
 	uf := unionfind.New(len(points))
+	// connect only the 1000 closest pairs
 	for i, pair := range pairs {
 		if i >= 1000 {
 			break
 		}
+		// connect if not connected
 		if !uf.Connected(pair.A, pair.B) {
 			uf.Union(pair.A, pair.B)
 		}
 	}
 
+	// count the size (rank) of each root
 	circuitSizes := make(map[int]int)
 	for i := range points {
 		root := uf.Find(i)
 		circuitSizes[root]++
 	}
 
+	// extract circuit sizes (rank) to a slice
 	var sizes []int
 	for _, size := range circuitSizes {
 		sizes = append(sizes, size)
 	}
 
+	// sort to get the 3 largest
 	sort.Slice(sizes, func(i, j int) bool {
 		return sizes[i] > sizes[j]
 	})
@@ -68,6 +84,7 @@ func main() {
 		log.Fatal("Less than 3 circuits found")
 	}
 
+	// multiply the 3 largest and print the result
 	result := sizes[0] * sizes[1] * sizes[2]
 	fmt.Println(result)
 }
