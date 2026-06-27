@@ -1,74 +1,62 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
+	"log"
 	"os"
-	"strconv"
+	"strings"
 )
 
-func check(err error) {
-	if err != nil {
-		panic(err)
+func maxJoltage(line string, count int) int64 {
+	start := 0
+	var result int64
+	for position := 0; position < count; position++ {
+		end := len(line) - (count - position)
+		best := start
+		for i := start; i <= end; i++ {
+			if line[i] > line[best] {
+				best = i
+			}
+		}
+		result = result*10 + int64(line[best]-'0')
+		start = best + 1
 	}
-}
-
-func getInt(s string) int {
-	n, err := strconv.Atoi(s)
-	check(err)
-	return n
-}
-
-func parseInput(path string) []string {
-	var result []string
-	file, err := os.Open(path)
-	check(err)
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		line := scanner.Text()
-		result = append(result, line)
-	}
-	err = scanner.Err()
-	check(err)
 	return result
 }
 
-func twoLargestBatteries(line string) int {
-	l1 := -1
-	l1Index := -1
-	for i, v := range line {
-		if n := getInt(string(v)); n > l1 {
-			l1 = n
-			l1Index = i
+func batteryBanks(input string) []string {
+	var banks []string
+	for _, line := range strings.Split(input, "\n") {
+		line = strings.TrimSpace(line)
+		if line != "" {
+			banks = append(banks, line)
 		}
 	}
-	lastIndex := len(line) - 1
-	l2 := -1
-	if l1Index == lastIndex {
-		for i := lastIndex - 1; i >= 0; i-- {
-			if n := getInt(string(line[i])); n > l2 {
-				l2 = n
-			}
-		}
-		return l2*10 + l1
-	} else {
-		for i := l1Index + 1; i < len(line); i++ {
-			if n := getInt(string(line[i])); n > l2 {
-				l2 = n
-			}
-		}
-		return l1*10 + l2
+	return banks
+}
+
+func solvePart1(input string) int64 {
+	var total int64
+	for _, bank := range batteryBanks(input) {
+		total += maxJoltage(bank, 2)
 	}
+	return total
+}
+
+func solvePart2(input string) int64 {
+	var total int64
+	for _, bank := range batteryBanks(input) {
+		total += maxJoltage(bank, 12)
+	}
+	return total
 }
 
 func main() {
-	sum := 0
-	lines := parseInput("input")
-
-	for _, v := range lines {
-		sum += twoLargestBatteries(v)
+	data, err := os.ReadFile("input")
+	if err != nil {
+		log.Fatal(err)
 	}
-
-	fmt.Println(sum)
+	input := string(data)
+	fmt.Println("part 1:", solvePart1(input))
+	fmt.Println("part 2:", solvePart2(input))
 }

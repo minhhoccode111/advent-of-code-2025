@@ -43,12 +43,12 @@ the big red "joltage limit safety override" button. You lose count of the
 number of times she needs to confirm "yes, I'm sure" and decorate the lobby a
 bit while you wait.
 
-Now, you need to make the largest joltage by turning on *exactly twelve*
+Now, you need to make the largest joltage by turning on _exactly twelve_
 batteries within each bank.
 
 The joltage output for the bank is still the number formed by the digits of the
 batteries you've turned on; the only difference is that now there will be
-*`12`* digits in each bank's joltage output instead of two.
+_`12`_ digits in each bank's joltage output instead of two.
 
 Consider again the example from before:
 
@@ -61,17 +61,19 @@ Consider again the example from before:
 
 Now, the joltages are much larger:
 
-- In *`987654321111`*`111`, the largest joltage can be found by turning on
-  everything except some `1`s at the end to produce *`987654321111`*.
-- In the digit sequence *`81111111111`*`111`*`9`*, the largest joltage can be
-  found by turning on everything except some `1`s, producing *`811111111119`*.
-- In `23`*`4`*`2`*`34234234278`*, the largest joltage can be found by turning
+- In _`987654321111`_`111`, the largest joltage can be found by turning on
+  everything except some `1`s at the end to produce _`987654321111`_.
+- In the digit sequence _`81111111111`_`111`_`9`_, the largest joltage can be
+  found by turning on everything except some `1`s, producing _`811111111119`_.
+- In `23`_`4`_`2`_`34234234278`_, the largest joltage can be found by turning
   on everything except a `2` battery, a `3` battery, and another `2` battery
-  near the start to produce *`434234234278`*.
-- In *`8`*`1`*`8`*`1`*`8`*`1`*`911112111`*, the joltage *`888911112111`* is
+  near the start to produce _`434234234278`_.
+- In _`8`_`1`_`8`_`1`_`8`_`1`_`911112111`_, the joltage _`888911112111`_ is
   produced by turning on everything except some `1`s near the front.
 
 The total output joltage is now much larger: `987654321111` + `811111111119` +
-`434234234278` + `888911112111` = *`3121910778619`*.
+`434234234278` + `888911112111` = _`3121910778619`_.
 
-*What is the new total output joltage?*
+_What is the new total output joltage?_
+
+Answer part 2: 176582889354075
