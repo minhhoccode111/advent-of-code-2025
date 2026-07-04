@@ -52,13 +52,13 @@ Answer part 1: 1547
 
 Now, the Elves just need help accessing as much of the paper as they can.
 
-Once a roll of paper can be accessed by a forklift, it can be *removed*. Once a
-roll of paper is removed, the forklifts might be able to access *more* rolls of
+Once a roll of paper can be accessed by a forklift, it can be _removed_. Once a
+roll of paper is removed, the forklifts might be able to access _more_ rolls of
 paper, which they might also be able to remove. How many total rolls of paper
 could the Elves remove if they keep repeating this process?
 
 Starting with the same example as above, here is one way you could remove as
-many rolls of paper as possible, using highlighted *`@`* to indicate that a roll
+many rolls of paper as possible, using highlighted _`@`_ to indicate that a roll
 of paper is about to be removed, and using `x` to indicate that a roll of paper
 was just removed:
 
@@ -185,7 +185,9 @@ Remove 1 roll of paper:
 ```
 
 Stop once no more rolls of paper are accessible by a forklift. In this example,
-a total of *`43`* rolls of paper can be removed.
+a total of _`43`_ rolls of paper can be removed.
 
-Start with your original diagram. *How many rolls of paper in total can be
-removed by the Elves and their forklifts?*
+Start with your original diagram. _How many rolls of paper in total can be
+removed by the Elves and their forklifts?_
+
+Answer part 2: 8948

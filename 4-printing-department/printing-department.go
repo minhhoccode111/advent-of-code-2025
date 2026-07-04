@@ -1,95 +1,82 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
+	"log"
 	"os"
+	"strings"
 )
 
-func check(err error) {
-	if err != nil {
-		panic(err)
+func parseGrid(input string) [][]byte {
+	var grid [][]byte
+	for _, line := range strings.Split(input, "\n") {
+		line = strings.TrimRight(line, "\r")
+		if line == "" {
+			continue
+		}
+		grid = append(grid, []byte(line))
 	}
+	return grid
 }
 
-func parseInput(path string) []string {
-	file, err := os.Open(path)
-	check(err)
-
-	defer file.Close()
-
-	var result []string
-	scanner := bufio.NewScanner(file)
-
-	for scanner.Scan() {
-		line := scanner.Text()
-		result = append(result, line)
-	}
-
-	return result
-}
-
-func countAccessible(lines []string) int {
-	countAccessible := 0
-	for i := range lines {
-		for j, v := range lines[i] {
-			countSurround := 0
-			if string(v) != "@" {
+func countNeighbors(grid [][]byte, row, col int) int {
+	count := 0
+	for dr := -1; dr <= 1; dr++ {
+		for dc := -1; dc <= 1; dc++ {
+			if dr == 0 && dc == 0 {
 				continue
 			}
-
-			lV := len(lines)
-			lH := len(lines[i])
-
-			top, bot, left, right := i-1, i+1, j-1, j+1
-
-			topValid := top >= 0
-			botValid := bot < lV
-			leftValid := left >= 0
-			rightValid := right < lH
-
-			if topValid && string(lines[top][j]) == "@" {
-				countSurround++
-			}
-
-			if botValid && string(lines[bot][j]) == "@" {
-				countSurround++
-			}
-
-			if leftValid && string(lines[i][left]) == "@" {
-				countSurround++
-			}
-
-			if rightValid && string(lines[i][right]) == "@" {
-				countSurround++
-			}
-
-			if leftValid && topValid && string(lines[top][left]) == "@" {
-				countSurround++
-			}
-
-			if rightValid && topValid && string(lines[top][right]) == "@" {
-				countSurround++
-			}
-
-			if leftValid && botValid && string(lines[bot][left]) == "@" {
-				countSurround++
-			}
-
-			if rightValid && botValid && string(lines[bot][right]) == "@" {
-				countSurround++
-			}
-
-			if countSurround < 4 {
-				countAccessible++
+			r, c := row+dr, col+dc
+			if r >= 0 && r < len(grid) && c >= 0 && c < len(grid[r]) && grid[r][c] == '@' {
+				count++
 			}
 		}
 	}
-	return countAccessible
+	return count
+}
+
+func solvePart1(input string) int {
+	grid := parseGrid(input)
+	count := 0
+	for row := range grid {
+		for col := range grid[row] {
+			if grid[row][col] == '@' && countNeighbors(grid, row, col) < 4 {
+				count++
+			}
+		}
+	}
+	return count
+}
+
+func solvePart2(input string) int {
+	grid := parseGrid(input)
+	removed := 0
+	for {
+		var accessible [][2]int
+		for row := range grid {
+			for col := range grid[row] {
+				if grid[row][col] == '@' && countNeighbors(grid, row, col) < 4 {
+					accessible = append(accessible, [2]int{row, col})
+				}
+			}
+		}
+		if len(accessible) == 0 {
+			break
+		}
+		for _, cell := range accessible {
+			grid[cell[0]][cell[1]] = '.'
+		}
+		removed += len(accessible)
+	}
+	return removed
 }
 
 func main() {
-	lines := parseInput("input")
-	result := countAccessible(lines)
-	fmt.Println(result)
+	data, err := os.ReadFile("input")
+	if err != nil {
+		log.Fatal(err)
+	}
+	input := string(data)
+	fmt.Println("part 1:", solvePart1(input))
+	fmt.Println("part 2:", solvePart2(input))
 }
