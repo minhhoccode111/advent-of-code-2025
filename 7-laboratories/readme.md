@@ -149,18 +149,18 @@ Answer part 1: 1566
 With your analysis of the manifold complete, you begin fixing the teleporter.
 However, as you open the side of the teleporter to replace the broken manifold,
 you are surprised to discover that it isn't a classical tachyon manifold -
-it's a *quantum tachyon manifold*.
+it's a _quantum tachyon manifold_.
 
-With a quantum tachyon manifold, only a *single tachyon particle* is sent
-through the manifold. A tachyon particle takes *both* the left and right path of
+With a quantum tachyon manifold, only a _single tachyon particle_ is sent
+through the manifold. A tachyon particle takes _both_ the left and right path of
 each splitter encountered.
 
 Since this is impossible, the manual recommends the many-worlds interpretation
 of quantum tachyon splitting: each time a particle reaches a splitter, it's
-actually *time itself* which splits. In one timeline, the particle went left,
+actually _time itself_ which splits. In one timeline, the particle went left,
 and in the other timeline, the particle went right.
 
-To fix the manifold, what you really need to know is the *number of timelines*
+To fix the manifold, what you really need to know is the _number of timelines_
 active after a single particle completes all of its possible journeys through
 the manifold.
 
@@ -230,8 +230,10 @@ alternating timeline, but takes a totally different path to get there:
 ......|........
 ```
 
-In this example, in total, the particle ends up on *`40`* different timelines.
+In this example, in total, the particle ends up on _`40`_ different timelines.
 
 Apply the many-worlds interpretation of quantum tachyon splitting to your
-manifold diagram. *In total, how many different timelines would a single tachyon
-particle end up on?*
+manifold diagram. _In total, how many different timelines would a single tachyon
+particle end up on?_
+
+Answer part 2: 5921061943075
