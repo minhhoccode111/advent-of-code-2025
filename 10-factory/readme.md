@@ -1,15 +1,15 @@
 # Day 10: Factory
 
-Just across the hall, you find a large factory. Fortunately, the Elves here have
-plenty of time to decorate. Unfortunately, it's because the factory machines
-are all offline, and none of the Elves can figure out the initialization
-procedure.
+Just across the hall, you find a large factory. Fortunately, the Elves here
+have plenty of time to decorate. Unfortunately, it's because the factory
+machines are all offline, and none of the Elves can figure out the
+initialization procedure.
 
 The Elves do have the manual for the machines, but the section detailing the
 initialization procedure was eaten by a [Shiba
 Inu](https://en.wikipedia.org/wiki/Shiba_Inu). All that remains of the manual
-are some indicator light diagrams, button wiring schematics, and [joltage](https://adventofcode.com/2025/day/3)
-requirements for each machine.
+are some indicator light diagrams, button wiring schematics, and
+[joltage](https://adventofcode.com/2025/day/3) requirements for each machine.
 
 For example:
 
@@ -19,13 +19,14 @@ For example:
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}
 ```
 
-The manual describes one machine per line. Each line contains a single indicator
-light diagram in `[`square brackets`]`, one or more button wiring schematics in
-`(`parentheses`)`, and joltage requirements in `{`curly braces`}`.
+The manual describes one machine per line. Each line contains a single
+indicator light diagram in `[`square brackets`]`, one or more button wiring
+schematics in `(`parentheses`)`, and joltage requirements in `{`curly
+braces`}`.
 
 To start a machine, its _indicator lights_ must match those shown in the
-diagram, where `.` means _off_ and `#` means _on_. The machine has the number of
-indicator lights shown, but its indicator lights are all _initially off_.
+diagram, where `.` means _off_ and `#` means _on_. The machine has the number
+of indicator lights shown, but its indicator lights are all _initially off_.
 
 So, an indicator light diagram like `[.##.]` means that the machine has four
 indicator lights which are initially off and that the goal is to simultaneously
@@ -60,8 +61,8 @@ There are a few ways to correctly configure the first machine:
 
 - You could press the first three buttons once each, a total of `3` button
   presses.
-- You could press `(1,3)` once, `(2,3)` once, and `(0,1)` twice, a total of
-  `4` button presses.
+- You could press `(1,3)` once, `(2,3)` once, and `(0,1)` twice, a total of `4`
+  button presses.
 - You could press all of the buttons except `(1,3)` once each, a total of `5`
   button presses.
 
@@ -77,8 +78,8 @@ The second machine can be configured with as few as _`3`_ button presses:
 One way to achieve this is by pressing the last three buttons (`(0,4)`,
 `(0,1,2)`, and `(1,2,3,4)`) once each.
 
-The third machine has a total of six indicator lights that need to be configured
-correctly:
+The third machine has a total of six indicator lights that need to be
+configured correctly:
 
 ```text
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}
@@ -91,8 +92,8 @@ So, the fewest button presses required to correctly configure the indicator
 lights on all of the machines is `2` + `3` + `2` = _`7`_.
 
 Analyze each machine's indicator light diagram and button wiring schematics.
-_What is the fewest button presses required to correctly configure the indicator
-lights on all of the machines?_
+_What is the fewest button presses required to correctly configure the
+indicator lights on all of the machines?_
 
 To begin, [get your puzzle input](/input).
 
@@ -103,10 +104,10 @@ Answer part 1: 459
 All of the machines are starting to come online! Now, it's time to worry about
 the joltage requirements.
 
-Each machine needs to be configured to _exactly the specified joltage levels_ to
-function properly. Below the buttons on each machine is a big lever that you can
-use to switch the buttons from configuring the indicator lights to increasing
-the joltage levels. (Ignore the indicator light diagrams.)
+Each machine needs to be configured to _exactly the specified joltage levels_
+to function properly. Below the buttons on each machine is a big lever that you
+can use to switch the buttons from configuring the indicator lights to
+increasing the joltage levels. (Ignore the indicator light diagrams.)
 
 The machines each have a set of _numeric counters_ tracking its joltage levels,
 one counter per joltage requirement. The counters are all _initially set to
@@ -124,8 +125,8 @@ push a button, each listed counter is _increased by `1`_.
 
 So, a button wiring schematic like `(1,3)` means that each time you push that
 button, the second and fourth counters would each increase by `1`. If the
-current joltage levels were `{0,1,2,3}`, pushing the button would change them to
-be `{0,2,2,4}`.
+current joltage levels were `{0,1,2,3}`, pushing the button would change them
+to be `{0,2,2,4}`.
 
 You can push each button as many times as you like. However, your finger is
 getting sore from all the button pushing, and so you will need to determine the

@@ -1,8 +1,7 @@
 # Day 9: Movie Theater
 
-You _slide down_ the
-[firepole](https://en.wikipedia.org/wiki/Fireman%27s_pole) in the corner of the
-playground and land in the North Pole base movie theater!
+You _slide down_ the [firepole](https://en.wikipedia.org/wiki/Fireman%27s_pole)
+in the corner of the playground and land in the North Pole base movie theater!
 
 The movie theater has a big tile floor with an interesting pattern. Elves here
 are redecorating the theater by switching out some of the square tiles in the
@@ -113,10 +112,10 @@ Answer part 1: 4782268188
 The Elves just remembered: they can only switch out tiles that are _red_ or
 _green_. So, your rectangle can only include red or green tiles.
 
-In your list, every red tile is connected to the red tile before and after it by
-a straight line of _green tiles_. The list wraps, so the first red tile is also
-connected to the last red tile. Tiles that are adjacent in your list will always
-be on either the same row or the same column.
+In your list, every red tile is connected to the red tile before and after it
+by a straight line of _green tiles_. The list wraps, so the first red tile is
+also connected to the last red tile. Tiles that are adjacent in your list will
+always be on either the same row or the same column.
 
 Using the same example as before, the tiles marked `X` would be green:
 
@@ -150,8 +149,8 @@ _also_ green. So, in this example, these are the green tiles:
 The remaining tiles are never red nor green.
 
 The rectangle you choose still must have red tiles in opposite corners, but any
-other tiles it includes must now be red or green. This significantly limits your
-options.
+other tiles it includes must now be red or green. This significantly limits
+your options.
 
 For example, you could make a rectangle out of red and green tiles with an area
 of `15` between `7,3` and `11,1`:
@@ -168,7 +167,8 @@ of `15` between `7,3` and `11,1`:
 ..............
 ```
 
-Or, you could make a thin rectangle with an area of `3` between `9,7` and `9,5`:
+Or, you could make a thin rectangle with an area of `3` between `9,7` and
+`9,5`:
 
 ```text
 ..............

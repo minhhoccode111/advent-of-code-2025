@@ -30,6 +30,7 @@ func parseRotations(input string) []rotation {
 }
 
 func solvePart1(input string) int {
+	// why current is 50? because the dial starts at 50
 	current := 50
 	count := 0
 	for _, r := range parseRotations(input) {
@@ -71,10 +72,12 @@ func solvePart2(input string) int {
 }
 
 func main() {
+	// read input from file
 	data, err := os.ReadFile("input")
 	if err != nil {
 		log.Fatal(err)
 	}
+	// turn the input into a string and pass it to the solve functions
 	input := string(data)
 	fmt.Println("part 1:", solvePart1(input))
 	fmt.Println("part 2:", solvePart2(input))

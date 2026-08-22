@@ -2,11 +2,11 @@
 
 You're almost out of time, but there can't be much left to decorate. Although
 there are no stairs, elevators, escalators, tunnels, chutes, teleporters,
-firepoles, or conduits here that would take you deeper into the North Pole base,
-there _is_ a ventilation duct. You jump in.
+firepoles, or conduits here that would take you deeper into the North Pole
+base, there _is_ a ventilation duct. You jump in.
 
-After bumping around for a few minutes, you emerge into a large, well-lit cavern
-full of Christmas trees!
+After bumping around for a few minutes, you emerge into a large, well-lit
+cavern full of Christmas trees!
 
 There are a few Elves here frantically decorating before the deadline. They
 think they'll be able to finish most of the work, but the one thing they're
@@ -16,8 +16,8 @@ the Elves are worried they won't _fit_.
 
 The presents come in a few standard but very weird shapes. The shapes and the
 regions into which they need to fit are all measured in standard _units_. To be
-aesthetically pleasing, the presents need to be placed into the regions in a way
-that follows a standardized two-dimensional unit grid; you also can't stack
+aesthetically pleasing, the presents need to be placed into the regions in a
+way that follows a standardized two-dimensional unit grid; you also can't stack
 presents.
 
 As always, the Elves have a summary of the situation (your puzzle input) for
@@ -67,22 +67,22 @@ visually, where `#` is part of the shape and `.` is not.
 
 The second section lists the _regions_ under the trees. Each line starts with
 the width and length of the region; `12x5` means the region is `12` units wide
-and `5` units long. The rest of the line describes the presents that need to fit
-into that region by listing the _quantity of each shape_ of present;
-`1 0 1 0 3 2` means you need to fit one present with shape index 0, no presents
-with shape index 1, one present with shape index 2, no presents with shape index
-3, three presents with shape index 4, and two presents with shape index 5.
+and `5` units long. The rest of the line describes the presents that need to
+fit into that region by listing the _quantity of each shape_ of present; `1 0 1
+0 3 2` means you need to fit one present with shape index 0, no presents with
+shape index 1, one present with shape index 2, no presents with shape index 3,
+three presents with shape index 4, and two presents with shape index 5.
 
 Presents can be _rotated and flipped_ as necessary to make them fit in the
-available space, but they have to always be placed perfectly on the grid. Shapes
-can't overlap (that is, the `#` part from two different presents can't go in
-the same place on the grid), but they _can_ fit together (that is, the `.` part
-in a present's shape's diagram does not block another present from occupying
-that space on the grid).
+available space, but they have to always be placed perfectly on the grid.
+Shapes can't overlap (that is, the `#` part from two different presents can't
+go in the same place on the grid), but they _can_ fit together (that is, the
+`.` part in a present's shape's diagram does not block another present from
+occupying that space on the grid).
 
-The Elves need to know _how many of the regions_ can fit the presents listed. In
-the above example, there are six unique present shapes and three regions that
-need checking.
+The Elves need to know _how many of the regions_ can fit the presents listed.
+In the above example, there are six unique present shapes and three regions
+that need checking.
 
 The first region is 4x4:
 
@@ -131,9 +131,9 @@ DDD.....C.C.
 ```
 
 The third region, `12x5: 1 0 1 0 3 2`, is the same size as the previous region;
-the only difference is that this region needs to fit one additional present with
-shape index `4`. Unfortunately, no matter how hard you try, there is _no way to
-fit all of the presents_ into this region.
+the only difference is that this region needs to fit one additional present
+with shape index `4`. Unfortunately, no matter how hard you try, there is _no
+way to fit all of the presents_ into this region.
 
 So, in this example, _`2`_ regions can fit all of their listed presents.
 

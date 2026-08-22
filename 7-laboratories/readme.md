@@ -1,14 +1,27 @@
 # Day 7: Laboratories - Breadth-First Search (BFS)
 
-You thank the cephalopods for the help and exit the trash compactor, finding yourself in the **familiar halls** of a North Pole research wing.
+You thank the cephalopods for the help and exit the trash compactor, finding
+yourself in the **familiar halls** of a North Pole research wing.
 
-Based on the large sign that says "teleporter hub", they seem to be researching **teleportation**; you can't help but try it for yourself and step onto the large yellow teleporter pad.
+Based on the large sign that says "teleporter hub", they seem to be researching
+**teleportation**; you can't help but try it for yourself and step onto the
+large yellow teleporter pad.
 
-Suddenly, you find yourself in an unfamiliar room! The room has no doors; the only way out is the teleporter. Unfortunately, the teleporter seems to be leaking **magic smoke**.
+Suddenly, you find yourself in an unfamiliar room! The room has no doors; the
+only way out is the teleporter. Unfortunately, the teleporter seems to be
+leaking **magic smoke**.
 
-Since this is a teleporter lab, there are lots of spare parts, manuals, and diagnostic equipment lying around. After connecting one of the diagnostic tools, it helpfully displays error code `OH-NO`, which apparently means that there's an issue with one of the **tachyon manifolds**.
+Since this is a teleporter lab, there are lots of spare parts, manuals, and
+diagnostic equipment lying around. After connecting one of the diagnostic
+tools, it helpfully displays error code `OH-NO`, which apparently means that
+there's an issue with one of the **tachyon manifolds**.
 
-You quickly locate a diagram of the tachyon manifold (your puzzle input). A tachyon beam enters the manifold at the location marked `S`; tachyon beams always move **downward**. Tachyon beams pass freely through empty space (`.`). However, if a tachyon beam encounters a splitter (`^`), the beam is stopped; instead, a new tachyon beam continues from the immediate left and from the immediate right of the splitter.
+You quickly locate a diagram of the tachyon manifold (your puzzle input). A
+tachyon beam enters the manifold at the location marked `S`; tachyon beams
+always move **downward**. Tachyon beams pass freely through empty space (`.`).
+However, if a tachyon beam encounters a splitter (`^`), the beam is stopped;
+instead, a new tachyon beam continues from the immediate left and from the
+immediate right of the splitter.
 
 For example:
 
@@ -31,7 +44,8 @@ For example:
 ...............
 ```
 
-In this example, the incoming tachyon beam (`|`) extends downward from `S` until it reaches the first splitter:
+In this example, the incoming tachyon beam (`|`) extends downward from `S`
+until it reaches the first splitter:
 
 ```text
 .......S.......
@@ -52,7 +66,8 @@ In this example, the incoming tachyon beam (`|`) extends downward from `S` until
 ...............
 ```
 
-At that point, the original beam stops, and two new beams are emitted from the splitter:
+At that point, the original beam stops, and two new beams are emitted from the
+splitter:
 
 ```text
 .......S.......
@@ -94,7 +109,8 @@ Those beams continue downward until they reach more splitters:
 ...............
 ```
 
-At this point, the two splitters create a total of only **three** tachyon beams, since they are both dumping tachyons into the same place between them:
+At this point, the two splitters create a total of only **three** tachyon
+beams, since they are both dumping tachyons into the same place between them:
 
 ```text
 .......S.......
@@ -115,7 +131,8 @@ At this point, the two splitters create a total of only **three** tachyon beams,
 ...............
 ```
 
-This process continues until all of the tachyon beams reach a splitter or exit the manifold:
+This process continues until all of the tachyon beams reach a splitter or exit
+the manifold:
 
 ```text
 .......S.......
@@ -136,7 +153,9 @@ This process continues until all of the tachyon beams reach a splitter or exit t
 |.|.|.|.|.|||.|
 ```
 
-To repair the teleporter, you first need to understand the beam-splitting properties of the tachyon manifold. In this example, a tachyon beam is split a total of `21` times.
+To repair the teleporter, you first need to understand the beam-splitting
+properties of the tachyon manifold. In this example, a tachyon beam is split a
+total of `21` times.
 
 Analyze your manifold diagram. **How many times will the beam be split?**
 
@@ -148,12 +167,12 @@ Answer part 1: 1566
 
 With your analysis of the manifold complete, you begin fixing the teleporter.
 However, as you open the side of the teleporter to replace the broken manifold,
-you are surprised to discover that it isn't a classical tachyon manifold -
-it's a _quantum tachyon manifold_.
+you are surprised to discover that it isn't a classical tachyon manifold - it's
+a _quantum tachyon manifold_.
 
 With a quantum tachyon manifold, only a _single tachyon particle_ is sent
-through the manifold. A tachyon particle takes _both_ the left and right path of
-each splitter encountered.
+through the manifold. A tachyon particle takes _both_ the left and right path
+of each splitter encountered.
 
 Since this is impossible, the manual recommends the many-worlds interpretation
 of quantum tachyon splitting: each time a particle reaches a splitter, it's
@@ -233,7 +252,7 @@ alternating timeline, but takes a totally different path to get there:
 In this example, in total, the particle ends up on _`40`_ different timelines.
 
 Apply the many-worlds interpretation of quantum tachyon splitting to your
-manifold diagram. _In total, how many different timelines would a single tachyon
-particle end up on?_
+manifold diagram. _In total, how many different timelines would a single
+tachyon particle end up on?_
 
 Answer part 2: 5921061943075

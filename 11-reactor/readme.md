@@ -50,8 +50,8 @@ find _every_ path from `you` to `out`.
 
 In this example, these are all of the paths from `you` to `out`:
 
-- Data could take the connection from `you` to `bbb`, then from `bbb` to
-  `ddd`, then from `ddd` to `ggg`, then from `ggg` to `out`.
+- Data could take the connection from `you` to `bbb`, then from `bbb` to `ddd`,
+  then from `ddd` to `ggg`, then from `ggg` to `out`.
 - Data could take the connection to `bbb`, then to `eee`, then to `out`.
 - Data could go to `ccc`, then `ddd`, then `ggg`, then `out`.
 - Data could go to `ccc`, then `eee`, then `out`.
@@ -70,13 +70,13 @@ Answer part 1: 494
 Thanks in part to your analysis, the Elves have figured out a little bit about
 the issue. They now know that the problematic data path passes through both
 `dac` (a [digital-to-analog
-converter](https://en.wikipedia.org/wiki/Digital-to-analog_converter)) and `fft`
-(a device which performs a [fast Fourier
+converter](https://en.wikipedia.org/wiki/Digital-to-analog_converter)) and
+`fft` (a device which performs a [fast Fourier
 transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform)).
 
 They're still not sure which specific path is the problem, and so they now need
-you to find every path from `svr` (the server rack) to `out`. However, the paths
-you find must all also visit both `dac` _and_ `fft` (in any order).
+you to find every path from `svr` (the server rack) to `out`. However, the
+paths you find must all also visit both `dac` _and_ `fft` (in any order).
 
 For example:
 
